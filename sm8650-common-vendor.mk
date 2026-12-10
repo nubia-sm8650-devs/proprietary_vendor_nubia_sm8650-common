@@ -1480,14 +1480,6 @@ PRODUCT_PACKAGES += \
     vendor.zte.hardware.camera.transferclient \
     ImsRtpService-aidl.xml \
     android.hardware.drm-service.xml \
-    android.hardware.radio.config.xml \
-    android.hardware.radio.data.xml \
-    android.hardware.radio.messaging.xml \
-    android.hardware.radio.modem.xml \
-    android.hardware.radio.network.xml \
-    android.hardware.radio.sap.xml \
-    android.hardware.radio.sim.xml \
-    android.hardware.radio.voice.xml \
     android.hardware.security.keymint-service-qti.xml \
     atfwd-saidl.xml \
     bttpi-saidl.xml \
@@ -1640,3 +1632,15 @@ PRODUCT_PACKAGES += \
 
 PRODUCT_BOOT_JARS += \
     WfdCommon
+
+ifneq ($(TARGET_IS_WIFI_ONLY),true)
+PRODUCT_PACKAGES += \
+    android.hardware.radio.config.xml \
+    android.hardware.radio.data.xml \
+    android.hardware.radio.messaging.xml \
+    android.hardware.radio.modem.xml \
+    android.hardware.radio.network.xml \
+    android.hardware.radio.sap.xml \
+    android.hardware.radio.sim.xml \
+    android.hardware.radio.voice.xml
+endif
